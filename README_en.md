@@ -30,7 +30,7 @@ OK
 
 Balanced base 13 uses the digits −6 to +6. For example, (+2,−4,+3)₁₃ means 2×169 − 4×13 + 3 = 289.
 
-For installing git or downloading a ZIP instead, see [INSTALL_UBUNTU.md](INSTALL_UBUNTU.md) (日本語 / English / 简体中文 / 廣東話).
+For installing git or downloading a ZIP instead, see [INSTALL_UBUNTU.md](INSTALL_UBUNTU.md) (11 languages).
 
 ## How the calculations work
 

@@ -36,12 +36,13 @@ SCREEN_X = 40                        # 幕
 
 
 # ---------------------------------------------------------------- 床
-def penrose_floor(square: bool = False):
-    """番地の置き場所 (X, Y) と隣の表。square=True なら四角い格子（対照）。"""
+def penrose_floor(square: bool = False, wx: int = WX, wy: int = WY, levels: int = 10):
+    """番地の置き場所 (X, Y) と隣の表。square=True なら四角い格子（対照）。
+    wx, wy は床の大きさ、levels は三角形を割る回数。"""
     if square:
         X, Y, idx = [], [], {}
-        for i in range(-WX, WX + 1):
-            for j in range(-WY, WY + 1):
+        for i in range(-wx, wx + 1):
+            for j in range(-wy, wy + 1):
                 idx[(i, j)] = len(X)
                 X.append(float(i))
                 Y.append(float(j))
@@ -60,7 +61,7 @@ def penrose_floor(square: bool = False):
         if i % 2 == 0:
             b, c = c, b
         tris.append((0, (0.0, 0.0), b, c))
-    for _ in range(10):
+    for _ in range(levels):
         out = []
         for col, A, B, C in tris:
             if col == 0:
@@ -83,7 +84,7 @@ def penrose_floor(square: bool = False):
             Y.append(p[1] * s)
         return idx[k]
 
-    inside = lambda p: abs(p[0] * s) <= WX and abs(p[1] * s) <= WY
+    inside = lambda p: abs(p[0] * s) <= wx and abs(p[1] * s) <= wy
     for _, A, B, C in tris:
         for Q in (B, C):
             if inside(A) and inside(Q):
